@@ -1,7 +1,7 @@
 {
   "version": {
     "major": 5,
-    "minor": 111
+    "minor": 114
   },
   "protocols": {
     "activejoy": {
@@ -23258,7 +23258,8 @@
           "btle": {
             "names": [
               "A06K01C",
-              "A14M01C"
+              "A14M01C",
+              "LLYS091"
             ],
             "services": {
               "0000ffaa-0000-1000-8000-00805f9b34fb": {
@@ -23321,6 +23322,51 @@
             "A14M01C"
           ],
           "name": "Sexverse Sirius"
+        },
+        {
+          "features": [
+            {
+              "id": "cfa83107-847e-46be-81e3-ad6e4cc52c80",
+              "index": 0,
+              "output": {
+                "vibrate": {
+                  "value": [
+                    0,
+                    100
+                  ]
+                }
+              }
+            },
+            {
+              "id": "45ebe22f-f28c-46de-8b46-639b5cf4f7dd",
+              "index": 1,
+              "output": {
+                "vibrate": {
+                  "value": [
+                    0,
+                    100
+                  ]
+                }
+              }
+            },
+            {
+              "id": "1667d8bc-2c6c-44c1-99d1-bf5d74adbde3",
+              "index": 2,
+              "output": {
+                "rotate": {
+                  "value": [
+                    0,
+                    100
+                  ]
+                }
+              }
+            }
+          ],
+          "id": "2787b026-0f39-43bc-be9d-1773ea717156",
+          "identifier": [
+            "LLYS091"
+          ],
+          "name": "AAV Peristaltic Prostate Stimulator"
         }
       ],
       "defaults": {
