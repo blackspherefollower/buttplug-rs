@@ -390,14 +390,14 @@ mod tests {
           &[feature_id],
           Endpoint::Generic2,
           vec![0x03, 0x7c, 0x01, 0x1e],
-          false,
+          true,
         )
         .into(),
         HardwareWriteCmd::new(
           &[feature_id],
           Endpoint::Generic3,
           vec![0x03, 0x04, 0x03, 0x00],
-          false,
+          true,
         )
         .into(),
       ]
@@ -413,14 +413,14 @@ mod tests {
           &[feature_id],
           Endpoint::Generic2,
           vec![0x03, 0xa4, 0x01, 0x1e],
-          false,
+          true,
         )
         .into(),
         HardwareWriteCmd::new(
           &[feature_id],
           Endpoint::Generic3,
           vec![0x03, 0x04, 0x03, 0x00],
-          false,
+          true,
         )
         .into(),
       ]
@@ -435,7 +435,7 @@ mod tests {
           &[feature_id],
           Endpoint::Generic3,
           vec![0x03, 0x04, 0x03, 0x01],
-          false,
+          true,
         )
         .into()
       ]
