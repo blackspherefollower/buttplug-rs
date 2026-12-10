@@ -7,7 +7,7 @@ defaults:
       vibrate:
         value:
         - 0
-        - 100
+        - 99
     index: 0
   - id: 92256061-01fb-484e-a0ac-fbf869affb54
     output:
@@ -37,14 +37,14 @@ configurations:
       vibrate:
         value:
         - 0
-        - 100
+        - 99
     index: 0
   - id: 8da44398-ca51-4fbd-bc8d-d2b0d1b291cb
     output:
       vibrate:
         value:
         - 0
-        - 100
+        - 99
     index: 1
   - id: 5e6ea546-caa6-41a8-ac9a-773450bc7972
     output:
@@ -81,14 +81,14 @@ configurations:
       vibrate:
         value:
         - 0
-        - 100
+        - 99
     index: 0
   - id: 5a0ce904-97d0-4b7f-bc7b-bf3c3a3c669e
     output:
       vibrate:
         value:
         - 0
-        - 100
+        - 99
     index: 1
   - id: 5c52fc12-b17e-4e1d-91fe-adbba5c0e21f
     output:
@@ -125,14 +125,14 @@ configurations:
       vibrate:
         value:
         - 0
-        - 100
+        - 99
     index: 0
   - id: 6dfd9501-3aae-462c-9f7c-6a78945fe90e
     output:
       vibrate:
         value:
         - 0
-        - 100
+        - 99
     index: 1
   - id: c1aa94a8-9c91-434d-9315-a14d0ae7749a
     output:
@@ -177,14 +177,14 @@ configurations:
       vibrate:
         value:
         - 0
-        - 100
+        - 99
     index: 0
   - id: 9ca1b08b-e5b2-4180-b031-042b99e09572
     output:
       vibrate:
         value:
         - 0
-        - 100
+        - 99
     index: 1
   - id: 1fb826a1-d982-4404-a381-4aff49b8f42d
     output:

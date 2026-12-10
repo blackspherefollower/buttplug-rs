@@ -79,8 +79,6 @@ fn decrypt(data: &[u8]) -> Result<String, ButtplugDeviceError> {
 fn command(plaintext: &str) -> Vec<u8> {
   let encrypted = encrypt(plaintext);
   let hex_str = std::str::from_utf8(&encrypted).expect("encrypt output is valid UTF-8 hex");
-  // The wire format uses raw encrypted bytes (not the hex string).
-  // The vendor app decodes hex before writing: hex.decode(data).
   let mut result = vec![0u8; hex_str.len() / 2];
   for i in (0..hex_str.len()).step_by(2) {
     result[i / 2] = u8::from_str_radix(&hex_str[i..i + 2], 16).expect("valid hex pair");
@@ -181,7 +179,7 @@ impl ProtocolInitializer for VibesOnlyInitializer {
                 &[VIBESONLY_PROTOCOL_UUID],
                 Endpoint::Tx,
                 command(&format!("Auth:{response};")),
-                true,
+                false,
               ))
               .await?;
           } else {
@@ -210,7 +208,7 @@ impl ProtocolInitializer for VibesOnlyInitializer {
               &[VIBESONLY_PROTOCOL_UUID],
               Endpoint::Tx,
               command("Auth:ABCD1234;"),
-              true,
+              false,
             ))
             .await?;
         }
@@ -257,7 +255,7 @@ impl ProtocolHandler for VibesOnly {
     };
 
     Ok(vec![
-      HardwareWriteCmd::new(&[feature_id], Endpoint::Tx, payload, true).into(),
+      HardwareWriteCmd::new(&[feature_id], Endpoint::Tx, payload, false).into(),
     ])
   }
 
@@ -268,7 +266,7 @@ impl ProtocolHandler for VibesOnly {
     level: u32,
   ) -> Result<Vec<HardwareCommand>, ButtplugDeviceError> {
     Ok(vec![
-      HardwareWriteCmd::new(&[feature_id], Endpoint::Tx, light_command(level > 0), true).into(),
+      HardwareWriteCmd::new(&[feature_id], Endpoint::Tx, light_command(level > 0), false).into(),
     ])
   }
 
@@ -285,7 +283,7 @@ impl ProtocolHandler for VibesOnly {
       &[feature_id],
       Endpoint::Tx,
       battery_command(),
-      true,
+      false,
     ));
 
     async move {
@@ -307,9 +305,6 @@ impl ProtocolHandler for VibesOnly {
             if decoded == "OK;" || is_light_response(&decoded) {
               continue;
             }
-            // A challenge here means the toy lost/restarted its session. The
-            // handshake is handled by the initializer, so just keep waiting for
-            // the battery reply.
           }
           Ok(HardwareEvent::Notification(_, _, _)) => continue,
           Ok(HardwareEvent::Disconnected(_)) => {
