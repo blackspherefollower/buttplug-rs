@@ -1,7 +1,7 @@
 {
   "version": {
     "major": 5,
-    "minor": 123
+    "minor": 124
   },
   "protocols": {
     "activejoy": {
@@ -26029,6 +26029,60 @@
             "Utimi000040"
           ],
           "name": "Utimi KnotVibe ThrustMaster"
+        },
+        {
+          "features": [
+            {
+              "id": "d64ca008-6242-45f3-9611-b47fea692653",
+              "index": 0,
+              "output": {
+                "vibrate": {
+                  "value": [
+                    0,
+                    255
+                  ]
+                }
+              }
+            }
+          ],
+          "id": "bca6e19c-86c6-489d-9bbd-f1098fbcc143",
+          "identifier": [
+            "Utimi000070"
+          ],
+          "name": "Utimi Vibrating Chastity Cage"
+        },
+        {
+          "features": [
+            {
+              "id": "d3587b56-cf84-41dc-b9f4-08b5878c717b",
+              "index": 0,
+              "output": {
+                "vibrate": {
+                  "value": [
+                    0,
+                    255
+                  ]
+                }
+              }
+            },
+            {
+              "id": "278f620a-07bd-4792-986c-08513bd82e40",
+              "index": 1,
+              "output": {
+                "vibrate": {
+                  "value": [
+                    0,
+                    255
+                  ]
+                }
+              }
+            }
+          ],
+          "id": "cc67796b-d96d-45ce-bd5d-93e1aa8ce8d4",
+          "identifier": [
+            "Utimi000030"
+          ],
+          "name": "Utimi Inflatable Prostage Massager"
         }
       ],
       "defaults": {
