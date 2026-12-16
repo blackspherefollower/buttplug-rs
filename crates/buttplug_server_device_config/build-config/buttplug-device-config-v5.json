@@ -1,7 +1,7 @@
 {
   "version": {
     "major": 5,
-    "minor": 122
+    "minor": 123
   },
   "protocols": {
     "activejoy": {
@@ -12986,7 +12986,8 @@
             "names": [
               "KEON WIFI",
               "Keon Wifi",
-              "KEON2"
+              "KEON2",
+              "Wild Life Limited Edition"
             ],
             "services": {
               "00001400-0000-1000-8000-00805f9b34fb": {
@@ -13085,7 +13086,8 @@
           ],
           "id": "23940e92-ddd2-42b4-a589-744c0d14f04b",
           "identifier": [
-            "KEON2"
+            "KEON2",
+            "Wild Life Limited Edition"
           ],
           "name": "Kiiroo Keon 2"
         }
