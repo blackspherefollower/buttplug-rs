@@ -1,7 +1,7 @@
 {
   "version": {
     "major": 5,
-    "minor": 121
+    "minor": 122
   },
   "protocols": {
     "activejoy": {
@@ -6529,7 +6529,8 @@
               "J-VEGAR",
               "J-Ping",
               "J-Paean",
-              "J-Mega"
+              "J-Mega",
+              "J-Pyrra"
             ],
             "services": {
               "0000ffa0-0000-1000-8000-00805f9b34fb": {
@@ -11496,6 +11497,53 @@
             "J-Mega"
           ],
           "name": "JoyHub Mega"
+        },
+        {
+          "features": [
+            {
+              "description": "Internal vibrator",
+              "id": "99949d0b-40e1-4ea5-9081-e68deae0c95e",
+              "index": 0,
+              "output": {
+                "vibrate": {
+                  "value": [
+                    0,
+                    255
+                  ]
+                }
+              }
+            },
+            {
+              "description": "Perineum  vibrator",
+              "id": "037ca7be-a6ca-41fb-8e50-2c82849f393d",
+              "index": 1,
+              "output": {
+                "constrict": {
+                  "value": [
+                    0,
+                    255
+                  ]
+                }
+              }
+            },
+            {
+              "id": "5140e63b-5c2e-4aea-aec8-c4cec4df837b",
+              "index": 2,
+              "output": {
+                "rotate": {
+                  "value": [
+                    0,
+                    255
+                  ]
+                }
+              }
+            }
+          ],
+          "id": "0f43d354-cff0-40f6-a73c-de1682c873f8",
+          "identifier": [
+            "J-Pyrra"
+          ],
+          "name": "JoyHub Pyrra"
         }
       ],
       "defaults": {
