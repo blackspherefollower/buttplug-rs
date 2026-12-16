@@ -72,16 +72,15 @@ pub mod lovense;
 pub mod lovense_connect_service;
 pub mod lovenuts;
 pub mod luvmazer;
-pub mod magic_motion_v1;
-pub mod magic_motion_v2;
-pub mod magic_motion_v3;
-pub mod magic_motion_v4;
+pub mod magic_motion;
 pub mod mannuo;
 pub mod maxpro;
 pub mod meese;
 pub mod mizzzee;
 pub mod mizzzee_v2;
 pub mod mizzzee_v3;
+pub mod mizzzee_v4;
+pub mod mizzzee_v5;
 pub mod monsterpub;
 pub mod motorbunny;
 pub mod mymuselinkplus;
@@ -126,6 +125,7 @@ pub mod tryfun_rock;
 pub mod umove;
 pub mod utimi;
 pub mod vibcrafter;
+pub mod vibesonly;
 pub mod vibio;
 pub mod vibratissimo;
 pub mod vorze_sa;
@@ -349,19 +349,19 @@ pub fn get_default_protocol_map() -> HashMap<String, Arc<dyn ProtocolIdentifierF
   );
   add_to_protocol_map(
     &mut map,
-    magic_motion_v1::setup::MagicMotionV1IdentifierFactory::default(),
+    magic_motion::magic_motion_v1::setup::MagicMotionV1IdentifierFactory::default(),
   );
   add_to_protocol_map(
     &mut map,
-    magic_motion_v2::setup::MagicMotionV2IdentifierFactory::default(),
+    magic_motion::magic_motion_v2::setup::MagicMotionV2IdentifierFactory::default(),
   );
   add_to_protocol_map(
     &mut map,
-    magic_motion_v3::setup::MagicMotionV3IdentifierFactory::default(),
+    magic_motion::magic_motion_v3::setup::MagicMotionV3IdentifierFactory::default(),
   );
   add_to_protocol_map(
     &mut map,
-    magic_motion_v4::setup::MagicMotionV4IdentifierFactory::default(),
+    magic_motion::magic_motion_v4::setup::MagicMotionV4IdentifierFactory::default(),
   );
   add_to_protocol_map(&mut map, mannuo::setup::ManNuoIdentifierFactory::default());
   add_to_protocol_map(&mut map, maxpro::setup::MaxproIdentifierFactory::default());
@@ -377,6 +377,14 @@ pub fn get_default_protocol_map() -> HashMap<String, Arc<dyn ProtocolIdentifierF
   add_to_protocol_map(
     &mut map,
     mizzzee_v3::setup::MizzZeeV3IdentifierFactory::default(),
+  );
+  add_to_protocol_map(
+    &mut map,
+    mizzzee_v4::setup::MizzZeeV4IdentifierFactory::default(),
+  );
+  add_to_protocol_map(
+    &mut map,
+    mizzzee_v5::setup::MizzZeeV5IdentifierFactory::default(),
   );
   add_to_protocol_map(
     &mut map,
@@ -592,6 +600,10 @@ pub fn get_default_protocol_map() -> HashMap<String, Arc<dyn ProtocolIdentifierF
   add_to_protocol_map(
     &mut map,
     vibcrafter::setup::VibCrafterIdentifierFactory::default(),
+  );
+  add_to_protocol_map(
+    &mut map,
+    vibesonly::setup::VibesOnlyIdentifierFactory::default(),
   );
   add_to_protocol_map(&mut map, vibio::setup::VibioIdentifierFactory::default());
   add_to_protocol_map(
