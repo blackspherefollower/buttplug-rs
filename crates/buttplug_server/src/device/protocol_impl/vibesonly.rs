@@ -42,6 +42,7 @@ type Aes128EcbDec = ecb::Decryptor<Aes128>;
 
 const VIBESONLY_PROTOCOL_UUID: Uuid = uuid!("53300011-0050-4bd4-bbe5-a6920e4c5663");
 const VIBESONLY_KEY: [u8; 16] = *b"jdk#ekl%y8aloiei";
+const VIBESONLY_BATTERY_TIMEOUT: Duration = Duration::from_secs(2);
 
 generic_protocol_initializer_setup!(VibesOnly, "vibesonly");
 
@@ -108,6 +109,49 @@ fn is_battery_response(plaintext: &str) -> Option<u8> {
 
 fn is_light_response(plaintext: &str) -> bool {
   plaintext.starts_with("Light:")
+}
+
+async fn wait_for_battery_response(
+  event_receiver: &mut tokio::sync::broadcast::Receiver<HardwareEvent>,
+  device_index: u32,
+  feature_index: u32,
+  deadline: tokio::time::Instant,
+) -> Result<InputReadingV4, ButtplugDeviceError> {
+  loop {
+    match tokio::time::timeout_at(deadline, event_receiver.recv()).await {
+      Ok(Ok(HardwareEvent::Notification(_, Endpoint::Rx, data))) => {
+        let decoded = decrypt(&data)?;
+        if let Some(level) = is_battery_response(&decoded) {
+          debug!("VibesOnly battery level: {}%", level);
+          return Ok(InputReadingV4::new(
+            device_index,
+            feature_index,
+            InputTypeReading::Battery(InputValue::new(level)),
+          ));
+        }
+        if decoded == "OK;" || is_light_response(&decoded) {
+          continue;
+        }
+      }
+      Ok(Ok(HardwareEvent::Notification(_, _, _))) => continue,
+      Ok(Ok(HardwareEvent::Disconnected(_))) => {
+        return Err(ButtplugDeviceError::DeviceCommunicationError(
+          "VibesOnly disconnected while waiting for battery level".to_owned(),
+        ));
+      }
+      Ok(Err(error)) => {
+        return Err(ButtplugDeviceError::DeviceCommunicationError(format!(
+          "VibesOnly event stream closed while waiting for battery level: {}",
+          error
+        )));
+      }
+      Err(_) => {
+        return Err(ButtplugDeviceError::DeviceCommunicationError(
+          "VibesOnly timed out while waiting for battery level".to_owned(),
+        ));
+      }
+    }
+  }
 }
 
 #[async_trait]
@@ -289,37 +333,8 @@ impl ProtocolHandler for VibesOnly {
     async move {
       subscribe.await?;
       write.await?;
-
-      loop {
-        match event_receiver.recv().await {
-          Ok(HardwareEvent::Notification(_, Endpoint::Rx, data)) => {
-            let decoded = decrypt(&data)?;
-            if let Some(level) = is_battery_response(&decoded) {
-              debug!("VibesOnly battery level: {}%", level);
-              return Ok(InputReadingV4::new(
-                device_index,
-                feature_index,
-                InputTypeReading::Battery(InputValue::new(level)),
-              ));
-            }
-            if decoded == "OK;" || is_light_response(&decoded) {
-              continue;
-            }
-          }
-          Ok(HardwareEvent::Notification(_, _, _)) => continue,
-          Ok(HardwareEvent::Disconnected(_)) => {
-            return Err(ButtplugDeviceError::DeviceCommunicationError(
-              "VibesOnly disconnected while waiting for battery level".to_owned(),
-            ));
-          }
-          Err(error) => {
-            return Err(ButtplugDeviceError::DeviceCommunicationError(format!(
-              "VibesOnly event stream closed while waiting for battery level: {}",
-              error
-            )));
-          }
-        }
-      }
+      let deadline = tokio::time::Instant::now() + VIBESONLY_BATTERY_TIMEOUT;
+      wait_for_battery_response(&mut event_receiver, device_index, feature_index, deadline).await
     }
     .boxed()
   }
